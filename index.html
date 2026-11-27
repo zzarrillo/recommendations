@@ -105,9 +105,16 @@
     .wrap{padding:28px 20px 0}
   }
   @media (max-width:760px){
-    .cities{grid-template-columns:1fr}
+    .cities{grid-template-columns:repeat(2,1fr);gap:20px 14px;margin:24px 0 4px}
+    .city-card img{aspect-ratio:16/10}
+    .city-card h2{font-size:16px;margin:8px 0 2px}
+    .city-card .cc-date{font-size:11.5px;margin-top:3px;line-height:1.35}
     .count-note{width:100%}
     .city-section{scroll-margin-top:12px}
+  }
+  @media (max-width:380px){
+    .cities{gap:16px 10px}
+    .city-card h2{font-size:15px}
   }
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
 </style>
