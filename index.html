@@ -16,12 +16,24 @@
   body{margin:0;background:var(--bg);color:var(--body);font-family:"proxima-nova","Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
   a{color:#000;font-weight:700;text-decoration:none}
   a:hover{text-decoration:underline}
-  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  .wrap{max-width:880px;margin:0;padding:56px 40px 0 30px}
+  /* RAIL — fixed left rail, same as zzarrillo.com / the Show Log */
+  .rail{position:fixed;top:0;left:0;width:252px;height:100dvh;padding:46px 34px 26px;display:flex;flex-direction:column;background:var(--bg);z-index:40}
+  .zz{width:118px;height:118px;flex:none;border:4px dashed #000;display:flex;align-items:flex-end;justify-content:center;padding-bottom:15px;line-height:.78;color:#000;text-decoration:none}
+  .zz:hover{text-decoration:none}
+  .zz-big{font-size:80px;font-weight:900;letter-spacing:-.05em}
+  .zz-small{font-size:50px;font-weight:900;margin-left:3px}
+  .rail-nav{margin-top:50px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+  .rail-nav button{background:none;border:0;font:inherit;font-size:16.5px;color:#1c1c1c;padding:6px 0;cursor:pointer;text-align:left}
+  .rail-nav button:hover{text-decoration:underline;text-underline-offset:3px}
+  .rail-nav button[aria-pressed="true"]{font-weight:700}
+  .rail-nav button:focus-visible{outline:2px solid #000;outline-offset:2px}
+  .rail-back{margin-top:auto;font-size:13.5px;color:var(--faint);font-weight:400}
+  .rail-back:hover{color:#000}
+  .main{margin-left:252px}
   /* HEADER */
-  .hero{padding:48px 0 4px}
-  .byline{font-size:13px;color:var(--muted)}
-  h1{font-size:clamp(30px,4.5vw,38px);font-weight:800;line-height:1.15;letter-spacing:-.01em;color:#000;margin:10px 0 14px}
-  .lede{font-size:17px;color:var(--body);max-width:640px;margin:0}
+  .hero{padding:6px 0 4px}
+  .lede{font-size:16.5px;color:var(--body);margin:0}
   /* CITY CARDS */
   .cities{display:grid;grid-template-columns:repeat(2,1fr);gap:38px 28px;margin:38px 0 8px}
   .city-card{border:0;padding:0;background:none;cursor:pointer;text-align:left;display:block;width:100%;font:inherit;color:inherit}
@@ -55,7 +67,7 @@
   .f-field select:focus-visible{outline:2px solid #000;outline-offset:2px}
 
   /* CITY SECTIONS */
-  .city-section{padding:44px 0 8px;scroll-margin-top:180px}
+  .city-section{padding:38px 0 8px;scroll-margin-top:180px;border-top:1px solid var(--line);margin-top:46px}
   .city-head-top{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
   .city-head h2{font-size:28px;line-height:1.2;margin:0;font-weight:800;color:#000}
   .city-head-top .copy-btn{padding:6px 14px;font-size:13.5px;white-space:nowrap;flex:none}
@@ -66,8 +78,8 @@
   .group-head h3{display:inline;font-size:19px;margin:0;font-weight:700;color:#000}
   .group-head .g-count{font-size:13px;color:var(--faint);margin-left:10px}
   .group-head .g-note{display:block;font-size:14px;color:var(--muted);margin-top:2px}
-  .places{list-style:disc;margin:10px 0 0;padding-left:22px}
-  .place{margin:0 0 12px;font-size:16px;color:var(--body)}
+  .places{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line)}
+  .place{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font-size:15.5px;color:var(--body)}
   .place .pname{color:#000;font-weight:700}
   .place .note{color:var(--note)}
   .pmeta{font-size:13px;color:var(--faint);margin-top:1px}
@@ -80,24 +92,41 @@
   .empty p{color:var(--muted);margin:0 0 14px}
   footer{border-top:1px solid var(--line);margin-top:52px;padding:24px 0 48px;color:var(--muted);font-size:14px}
   .legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:10px;font-size:13.5px;color:var(--body)}
+  @media (max-width:900px){
+    .rail{position:static;width:auto;height:auto;padding:22px 20px 4px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 22px}
+    .zz{width:62px;height:62px;border-width:3px;padding-bottom:8px}
+    .zz-big{font-size:41px}
+    .zz-small{font-size:26px}
+    .rail-nav{margin-top:0;flex-direction:row;flex-wrap:wrap;gap:2px 18px}
+    .rail-nav button{font-size:15px;padding:4px 0}
+    .rail-back{margin:0 0 0 auto}
+    .main{margin-left:0}
+    .wrap{padding:28px 20px 0}
+  }
   @media (max-width:760px){
     .cities{grid-template-columns:1fr}
     .count-note{width:100%}
     .toolbar{position:static}
-    .pills,.toggle-row{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
-    .pills .pill,.toggle-row .pill{flex:none}
     .city-section{scroll-margin-top:12px}
   }
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
 </style>
 </head>
 <body>
+<aside class="rail">
+  <a class="zz" href="https://zzarrillo.com" aria-label="Zack Zarrillo — zzarrillo.com"><span class="zz-big">Z</span><span class="zz-small">z</span></a>
+  <nav class="rail-nav" aria-label="Guides">
+    <button type="button" data-goto="philadelphia">Philadelphia</button>
+    <button type="button" data-goto="copenhagen">Copenhagen</button>
+    <button type="button" data-goto="catskills">The Catskills</button>
+    <button type="button" data-goto="cdmx">Mexico City</button>
+    <button type="button" data-city="all" aria-pressed="false">All guides</button>
+  </nav>
+  <a class="rail-back" href="https://zzarrillo.com">← zzarrillo.com</a>
+</aside>
+<div class="main">
 <div class="wrap">
   <header class="hero">
-    <div class="hero-top">
-      <div class="byline">Zack Zarrillo · zzarrillo.com</div>
-    </div>
-    <h1>Recommendations</h1>
     <p class="lede">I like tracking where I eat and drink around the world. Sometimes people ask me for my favorite places. I have long wanted to make a more presentable version of my list. This is it.</p>
     <p class="lede" style="margin-top:12px">You can also re-sort any city by neighborhood or by item (bakery), and combine the two: Roma Norte + bar, Fishtown and Kensington + bakery. Search it, filter it, tap through to Google Maps.</p>
   </header>
@@ -174,6 +203,7 @@
       <span>Ⓥ <strong>Veggie Friendly</strong></span>
     </div>
   </footer>
+</div>
 </div>
 
 <script>
