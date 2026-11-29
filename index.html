@@ -250,6 +250,7 @@ var CITIES = [
       {n:"Pizzeria Beddia", t:"eat", note:"Mostly worth the hype. Make a reservation. Try the draft wine and leave room for the soft serve."},
       {n:"Poison Heart", t:"drink", note:"A really good bar with good bites perfectly situated between Union Transfer and Franklin Music Hall."},
       {n:"ReAnimator Coffee", t:"coffee", note:"Your best coffee shop choice. In Fishtown, Kensington, West and South Philly."},
+      {n:"Smalls' Provisions", t:"eat", veg:1, note:"Get the Bud's Breakfast wrap. You won't regret it.", url:"https://www.google.com/maps/search/?api=1&query=Smalls%27+Provisions+Philadelphia"},
       {n:"Suraya", t:"eat", veg:1, note:"Upscale Lebanese in the heart of Fishtown. Your best option if you forgot to book Zahav on time."}
     ]},
     { title:"Center City (Broadly Speaking)", places:[
@@ -468,7 +469,7 @@ var TYPE_LABEL = {eat:"Eat", drink:"Drink", coffee:"Coffee & bakery", do:"Not fo
 /* Neighborhoods: Google Maps / popular-parlance names.
    No entry = not yet confirmed, shown as “Neighborhood to confirm”. */
 var HOOD = {
-"Bardot Cafe":"Northern Liberties","Càphê Roasters":"Kensington","Elma":"Fishtown","Fiore":"Fishtown","Liberty Kitchen":"Fishtown","Middle Child Clubhouse":"Fishtown","Meetinghouse":"Fishtown","Menagerie Coffee":"Northern Liberties","Mural City":"Fishtown","Picnic":"Kensington","Pietramala":"Northern Liberties","PIZZA Shackamaxon":"Fishtown","Pizzeria Beddia":"Fishtown","Poison Heart":"Northern Liberties","ReAnimator Coffee":"Fishtown","Suraya":"Fishtown","Bar Ilu":"Kensington","Cormorant":"Fishtown","Kalaya":"Fishtown",
+"Bardot Cafe":"Northern Liberties","Càphê Roasters":"Kensington","Elma":"Fishtown","Fiore":"Fishtown","Liberty Kitchen":"Fishtown","Middle Child Clubhouse":"Fishtown","Meetinghouse":"Fishtown","Menagerie Coffee":"Northern Liberties","Mural City":"Fishtown","Picnic":"Kensington","Pietramala":"Northern Liberties","PIZZA Shackamaxon":"Fishtown","Pizzeria Beddia":"Fishtown","Poison Heart":"Northern Liberties","ReAnimator Coffee":"Fishtown","Smalls' Provisions":"Kensington","Suraya":"Fishtown","Bar Ilu":"Kensington","Cormorant":"Fishtown","Kalaya":"Fishtown",
 "Goldie":"Center City","Kiddo":"Washington Square West","Middle Child":"Washington Square West","Sally":"Fitler Square","Pine Street Grill":"Center City","Banshee":"Center City",
 "Fountain Porter":"East Passyunk Crossing","Machine Shop":"South Philadelphia","Mighty Bread":"South Philadelphia","Royal Izakaya":"Queen Village","Square Pie":"Queen Village",
 "Allegro’s":"University City","Bart's Bagels":"West Philly","Carbon Copy":"West Philly","Cleo Bagels":"West Philly","Doro Bet":"West Philly","Local 44":"Spruce Hill","Koch’s":"West Philadelphia","The Woodlands":"West Philadelphia",
@@ -482,7 +483,7 @@ var HOOD = {
 };
 /* Item types: what the place actually is — bakery, bar, taquería… */
 var KIND = {
-"Bardot Cafe":"Bar","Càphê Roasters":"Coffee shop","Elma":"Restaurant","Fiore":"Bakery","Liberty Kitchen":"Deli","Middle Child Clubhouse":"Restaurant","Meetinghouse":"Restaurant","Menagerie Coffee":"Coffee shop","Mural City":"Wine bar","Picnic":"Restaurant","Pietramala":"Restaurant","PIZZA Shackamaxon":"Pizzeria","Pizzeria Beddia":"Pizzeria","Poison Heart":"Bar","ReAnimator Coffee":"Coffee shop","Suraya":"Restaurant","Bar Ilu":"Bar","Cormorant":"Bar","Kalaya":"Restaurant",
+"Bardot Cafe":"Bar","Càphê Roasters":"Coffee shop","Elma":"Restaurant","Fiore":"Bakery","Liberty Kitchen":"Deli","Middle Child Clubhouse":"Restaurant","Meetinghouse":"Restaurant","Menagerie Coffee":"Coffee shop","Mural City":"Wine bar","Picnic":"Restaurant","Pietramala":"Restaurant","PIZZA Shackamaxon":"Pizzeria","Pizzeria Beddia":"Pizzeria","Poison Heart":"Bar","ReAnimator Coffee":"Coffee shop","Smalls' Provisions":"Sandwiches","Suraya":"Restaurant","Bar Ilu":"Bar","Cormorant":"Bar","Kalaya":"Restaurant",
 "Goldie":"Restaurant","Kiddo":"Restaurant","Middle Child":"Diner","Sally":"Pizzeria","Pine Street Grill":"Restaurant","Banshee":"Restaurant",
 "Fountain Porter":"Bar","Machine Shop":"Bakery","Mighty Bread":"Bakery","Royal Izakaya":"Izakaya","Square Pie":"Pizzeria",
 "Allegro’s":"Pizzeria","Bart's Bagels":"Bakery","Carbon Copy":"Bar","Cleo Bagels":"Bakery","Doro Bet":"Restaurant","Local 44":"Bar","Koch’s":"Deli","The Woodlands":"Sight / walk",
